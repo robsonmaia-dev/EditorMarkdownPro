@@ -1,0 +1,32 @@
+# Ambientes virtuais
+.venv/
+.venv_win/
+.venv_linux/
+venv/
+env/
+
+# Artefatos de build e executaveis PyInstaller
+build/
+dist/
+*.manifest
+
+# Cache Python e testes
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Backups locais gerados pelos scripts de configuracao
+.backup_identidade/
+.backup_tema_formatado/
+.backup_fonte_markdown/
+.backup_github/
+
+# Arquivos temporarios de sistema e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

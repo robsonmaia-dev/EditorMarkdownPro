@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Markdown Bidirecional</title>
+    <link rel="icon" type="image/svg+xml" href="/static/assets/icone-robsonmaia.svg"><link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-esquerda">
+            <div class="marca-cabecalho"><img src="/static/assets/logo-robsonmaia-dev.svg" alt="robsonmaia-dev" class="marca-lockup"><span class="marca-separador" aria-hidden="true"></span><h1>Editor Markdown Pro</h1></div>
+            <div class="seletor-modo" role="group" aria-label="Modo de conversão">
+                <button type="button" id="btn-modo-md" class="btn-modo ativo">
+                    Markdown ➔ Formatado
+                </button>
+                <button type="button" id="btn-modo-html" class="btn-modo">
+                    Formatado ➔ Markdown
+                </button>
+            </div>
+        </div>
+
+        <div class="header-acoes">
+            <button type="button" id="btn-tema-formatado" class="btn-secundario" title="Alternar fundo claro ou escuro do painel formatado" aria-pressed="false">Fundo: Escuro</button><button type="button" id="btn-limpar" class="btn-secundario" title="Limpar conteúdo atual">
+                Limpar
+            </button>
+            <button type="button" id="btn-docx" class="btn-secundario">
+                Baixar Word (.docx)
+            </button>
+            <button type="button" id="btn-imprimir" class="btn-secundario">
+                Imprimir
+            </button>
+            <button type="button" id="btn-copiar-resultado" class="btn-primario">
+                Copiar Resultado
+            </button>
+            <button type="button" id="btn-encerrar" class="btn-perigo" title="Encerrar servidor local">
+                Encerrar
+            </button>
+        </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+        <section class="pane-left" id="pane-left">
+            <div class="pane-header">
+                <span id="titulo-origem">Origem: Markdown</span>
+                <span id="subtitulo-origem" class="pane-dica">Digite ou cole Markdown</span>
+            </div>
+
+            <textarea id="origem-markdown" spellcheck="false"
+                placeholder="Digite ou cole seu Markdown aqui..."></textarea>
+
+            <div id="origem-formatada" class="editor-formatado oculto" contenteditable="true"
+                data-placeholder="Cole aqui o texto formatado (Ctrl + V) do Word, Google Docs ou Web..."></div>
+        </section>
+
+        <div class="resizer" id="resizer" title="Arraste para redimensionar"></div>
+
+        <section class="pane-right" id="pane-right">
+            <div class="pane-header">
+                <span id="titulo-resultado">Resultado: Texto Formatado</span>
+                <span id="subtitulo-resultado" class="pane-dica">Pronto para copiar ou exportar</span>
+            </div>
+
+            <div id="resultado-formatado" class="preview-content"></div>
+
+            <textarea id="resultado-markdown" class="saida-markdown oculto" readonly
+                placeholder="O Markdown convertido aparecerá aqui..."></textarea>
+        </section>
+    </main>
+
+    <div id="toast" class="toast">Copiado com sucesso!</div>
+
+    <div id="tela-encerrada" class="tela-encerrada oculto">
+        <div class="card-encerrado">
+            <h2>Aplicação encerrada</h2>
+            <p>O servidor local foi finalizado com segurança. Você já pode fechar esta aba.</p>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
